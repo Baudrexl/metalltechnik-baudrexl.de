@@ -10,6 +10,7 @@
      Blau:          #1f8fff  #4aa6ff  #0b5cb5  #ffffff
      Rot:           #e63b23  #ff5a41  #8f1f10  #ffffff
      --glut = Akzent · --glut-hell = Hover · --glut-text = Akzent als Schrift auf Hell · --auf-glut = Schrift auf dem Akzent */
+  --plus:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3v18M3 12h18' stroke='%236f5600' stroke-width='2'/%3E%3C/svg%3E"); --minus:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 12h18' stroke='%236f5600' stroke-width='2'/%3E%3C/svg%3E"); /* FAQ-Zeichen, Farbe = --glut-text (bei Logo-Wechsel mitziehen) */
   --glut:#f5c400; --glut-hell:#ffd83a; --glut-text:#6f5600; --auf-glut:#15181c;
   --text:#171a1e; --text-leise:#5b636b; --linie:rgba(23,26,30,.14);
   --r:20px; --rk:12px;
@@ -162,6 +163,8 @@ section.pt0{padding-top:0}
 .kopfzeile p{font-size:18px;color:var(--text-leise)}
 .flaeche-platte .kopfzeile p{color:var(--zink)}
 .duo{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:stretch}
+.duo.bg{grid-template-columns:.85fr 1.15fr}
+.duo.bg .bildbox{aspect-ratio:16/9;min-height:0}
 .duo.rum{grid-template-columns:.9fr 1.1fr}
 .duo > div:first-child{display:flex;flex-direction:column;justify-content:space-between}
 .duo > div:first-child > *:last-child{align-self:flex-start;margin-top:26px}
@@ -309,10 +312,11 @@ html:not(.js) .lk-schritt .stempel,html.js-tot .lk-schritt .stempel,.lk-schritt.
 /* ---------- FAQ ---------- */
 .faq{max-width:860px}
 .faq details{border-bottom:1px solid var(--linie)}
-.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:18px 0;font-weight:700;font-size:18px;min-height:44px}
+.faq summary{cursor:pointer;list-style:none;display:flex;align-items:center;position:relative;padding:18px 36px 18px 0;font-weight:700;font-size:18px;min-height:44px;background:var(--plus) no-repeat right center/22px 22px}
+.faq details[open] summary{background-image:var(--minus)}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-family:'Martian Mono',monospace;color:var(--glut-text);font-size:22px;flex:0 0 auto;transition:transform .3s}
-.faq details[open] summary::after{transform:rotate(45deg)}
+.faq summary::after{display:none}
+
 .faq .a p{color:var(--text-leise);margin:0 0 18px;max-width:70ch}
 
 /* ---------- Statement ---------- */
@@ -351,14 +355,14 @@ html:not(.js) .statement,html.js-tot .statement{color:#fff}
 
 /* ---------- Kontakt ---------- */
 .kontakt-gitter{display:grid;grid-template-columns:.85fr 1.15fr;gap:34px;align-items:stretch}
-.info-karte{background:var(--platte);color:#fff;border-radius:var(--r);padding:32px 30px;display:flex;flex-direction:column;gap:20px}
+.info-karte{background:var(--platte);color:#fff;border-radius:var(--r);padding:32px 30px;display:flex;flex-direction:column;gap:20px;justify-content:space-between}
 .info-karte h3{color:#fff;margin:6px 0 0}
 .info-zeile{display:flex;gap:14px;align-items:flex-start}
 .info-zeile > svg{width:22px;height:22px;flex:0 0 auto;color:var(--glut);margin-top:2px}
 .info-zeile b{display:block;font-size:14px;color:var(--zink);font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
 .info-zeile a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;margin:-10px 0}
 .info-zeile a:hover{color:var(--glut)}
-.info-fuss{margin-top:auto;padding-top:18px;border-top:1px solid rgba(255,255,255,.14)}
+.info-fuss{padding-top:18px;border-top:1px solid rgba(255,255,255,.14)}
 .info-fuss p{color:var(--zink);margin:0;font-size:15px}
 .anfrage{background:var(--weiss);border:1px solid var(--linie);border-radius:var(--r);padding:32px 30px}
 .anfrage h3{margin-bottom:4px}
@@ -447,7 +451,7 @@ html.js:not(.js-tot) .rv.da{opacity:1;transform:none}
   .hero-in{padding-top:72px;padding-bottom:78px;min-height:auto}
   .hero.unter .hero-in{min-height:100svh;padding-top:72px;padding-bottom:78px}
   .tafel-gitter{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .duo,.duo.rum{grid-template-columns:minmax(0,1fr);gap:34px}
+  .duo,.duo.rum,.duo.bg{grid-template-columns:minmax(0,1fr);gap:34px}
   .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .galerie{grid-template-columns:repeat(2,minmax(0,1fr))}
   .mat-in{grid-template-columns:44px minmax(0,1fr);gap:10px 16px;padding-top:26px;padding-bottom:26px}
@@ -522,3 +526,18 @@ figure.bildbox.da{border-radius:0px !important}   /* Karten: 20 → 0 */
   .hero.start .hero-in{padding-bottom:44px}
   .tafel{padding-top:64px;padding-bottom:72px}
 }
+
+/* ---------- Apple-Regeln (21.10.2026, Helena) — helena_apple_regeln.py muss über alle Seiten 0 Verstöße zeigen ----------
+   Vorher 1.326 Verstöße (gefunden beim Mitziehen nach Irlbacher). Einblendung ≤ .4 s, Druck-Feedback auf jedem
+   Klickziel, kleine Schrift mit positivem Tracking, Tippziele ≥ 44 px, Sektionsabstände auf dem 8er-Raster. */
+html.js:not(.js-tot) .rv{transition-duration:.4s,.4s}
+a:active,button:active,summary:active,[role=button]:active{opacity:.7;transition-duration:.1s;transition-delay:0s}
+body{letter-spacing:.01em}
+.cta-band{padding:112px 0}
+.fuss li a,.krumen a{min-width:44px}
+/* Erstellt von HandwerksManufaktur (Baustein): Fuß ist dunkel, Name weiß; Link gleich groß wie Impressum/Datenschutz */
+.fuss-unten .erstellt-von{color:var(--zink);font-size:14px}
+.fuss-unten .erstellt-von b{color:#fff}
+.fuss-unten nav{flex-wrap:wrap;column-gap:18px;row-gap:0}
+.fuss-unten .erstellt-von{white-space:nowrap}
+@media (max-width:700px){.fuss-unten .erstellt-von{flex-basis:100%}}
