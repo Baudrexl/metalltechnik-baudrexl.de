@@ -9,7 +9,7 @@
   if (!links.length) return;
   var stil = document.createElement("style");
   stil.textContent =
-    ".erstellt-von{position:relative;display:inline-flex;align-items:center;gap:.35em;min-height:44px;text-decoration:none;color:inherit}" +
+    ".erstellt-von{position:relative;display:inline-flex;align-items:center;gap:.35em;min-height:44px;text-decoration:none;color:inherit;white-space:nowrap}" +
     ".erstellt-von b{font-weight:700;color:var(--ev-text,#fff);border-bottom:1px solid currentColor}" +
     ".ev-vorschau{position:absolute;right:0;bottom:calc(100% + 12px);z-index:300;width:" + B * MASS + "px;height:" + H * MASS + "px;overflow:hidden;" +
     "border:1px solid var(--ev-rand,rgba(255,255,255,.3));border-radius:8px;background:var(--ev-grund,#0b0f18);box-shadow:0 24px 64px rgba(0,0,0,.6);" +
